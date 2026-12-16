@@ -1,0 +1,709 @@
+{
+  "id": "EeUhSAiGvPZGsNi0",
+  "name": "Nabed – AI-Powered Proactive Emergency Detection Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Nabed – AI-Powered Proactive Emergency Detection Agent\n### RoboCraft 2.0.0 – Prototype Simulation\n**DEMO ONLY – not a real medical system.**\nAll readings are generated inside this workflow (synthetic). No Webhook, no smartwatch / ESP32 / sensors, no external API, no credentials, no real patient data.\n\nPipeline: Perceive → Decompose → Context filter → Medical risk → Classify & prioritize → Decide & explain → Route → Simulate action → Aggregate → Report.",
+        "height": 220,
+        "width": 1100,
+        "color": 7
+      },
+      "id": "557daa7b-f085-425e-bf2d-707f959656b0",
+      "name": "Sticky - Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -16,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 1) Perception & Task Decomposition\nThe agent creates 4 synthetic patients, then scores heart rate, SpO2 and temperature independently.",
+        "height": 150,
+        "width": 480,
+        "color": 4
+      },
+      "id": "e8a5cda5-584d-4c0e-9975-91d616787e59",
+      "name": "Sticky - Perception",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        224,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 2) Context-Aware Analysis\nSeparates high heart rate caused by exercise from worrying signs at rest, then adds medical history, age and risk synergies.",
+        "height": 150,
+        "width": 480,
+        "color": 5
+      },
+      "id": "09430424-4e1a-4b7c-9b9d-c1b9fafd24e7",
+      "name": "Sticky - Context",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        704,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 3) Risk Prioritization & Decision Agent\nClassifies Stable / Physical Exertion / Medium / Critical, ranks priority, and writes an explained decision with rejected alternatives.",
+        "height": 150,
+        "width": 480,
+        "color": 6
+      },
+      "id": "8880bc96-9167-45de-abd5-42b71dd27acf",
+      "name": "Sticky - Decision",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1184,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 4) Autonomous Action Simulation\nOne path per case. Critical path includes a Human Approval Simulation (default: PENDING). Real hospital / family dispatch is NOT available in this prototype.",
+        "height": 150,
+        "width": 340,
+        "color": 3
+      },
+      "id": "d4917f1c-22ec-4ebd-95a9-ec8c6c116870",
+      "name": "Sticky - Actions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1680,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 5) Aggregation & Final Report\nMerges the 4 paths and outputs one structured JSON report with vitals, decisions, actions and a self-check against expected outcomes.",
+        "height": 150,
+        "width": 700,
+        "color": 2
+      },
+      "id": "ea98af8b-f0c1-4258-a443-08df0a0d88f6",
+      "name": "Sticky - Report",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2192,
+        -128
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "db3f3bf8-b179-40e0-b7f9-5ca5d1f715a1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Synthetic data only: no webhook, no devices, no external API, no real patients.\nconst now = new Date().toISOString();\nconst patients = [\n  {\n    patient_id: 'DEMO_001', case_no: 1, scenario: 'STABLE', age: 34,\n    vitals: { heart_rate: 75, spo2: 98, activity: 'LOW', temperature: 36.5 },\n    medical_history: [],\n    expected_decision: 'STABLE', expected_action: 'SILENT_MONITORING'\n  },\n  {\n    patient_id: 'DEMO_002', case_no: 2, scenario: 'PHYSICAL_EXERTION', age: 24,\n    vitals: { heart_rate: 145, spo2: 97, activity: 'HIGH', temperature: 37.2 },\n    medical_history: [],\n    expected_decision: 'PHYSICAL_EXERTION', expected_action: 'NO_EMERGENCY_ALERT'\n  },\n  {\n    patient_id: 'DEMO_003', case_no: 3, scenario: 'MEDIUM_RISK', age: 58,\n    vitals: { heart_rate: 112, spo2: 94, activity: 'LOW', temperature: 37.0 },\n    medical_history: ['HYPERTENSION'],\n    expected_decision: 'MEDIUM_RISK', expected_action: 'PREVENTIVE_ALERT_AND_RECHECK'\n  },\n  {\n    patient_id: 'DEMO_004', case_no: 4, scenario: 'CRITICAL', age: 67,\n    vitals: { heart_rate: 132, spo2: 86, activity: 'LOW', temperature: 36.8 },\n    medical_history: ['DIABETES', 'PREVIOUS_CARDIOVASCULAR_RISK'],\n    expected_decision: 'CRITICAL_RISK', expected_action: 'EMERGENCY_ESCALATION_SIMULATION'\n  }\n];\nreturn patients.map(p => ({\n  json: Object.assign({}, p, {\n    data_source: 'SYNTHETIC_SIMULATION',\n    generated_at: now,\n    agent_plan: [{ step: 1, task: 'Perceive: generate and ingest synthetic vitals', status: 'DONE' }]\n  })\n}));"
+      },
+      "id": "852039e0-d5b2-42be-bde3-d3eda7ba2f00",
+      "name": "Generate Synthetic Patients",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Task decomposition: score every vital sign independently.\nreturn items.map(item => {\n  const p = item.json;\n  const v = p.vitals;\n  let hrStatus, hrPoints;\n  if (v.heart_rate < 50) { hrStatus = 'BRADYCARDIA'; hrPoints = 20; }\n  else if (v.heart_rate <= 100) { hrStatus = 'NORMAL'; hrPoints = 0; }\n  else if (v.heart_rate <= 120) { hrStatus = 'ELEVATED'; hrPoints = 15; }\n  else if (v.heart_rate < 140) { hrStatus = 'HIGH'; hrPoints = 25; }\n  else { hrStatus = 'VERY_HIGH'; hrPoints = 30; }\n  let spo2Status, spo2Points;\n  if (v.spo2 >= 95) { spo2Status = 'NORMAL'; spo2Points = 0; }\n  else if (v.spo2 >= 92) { spo2Status = 'BORDERLINE'; spo2Points = 15; }\n  else if (v.spo2 >= 90) { spo2Status = 'LOW'; spo2Points = 30; }\n  else { spo2Status = 'CRITICALLY_LOW'; spo2Points = 45; }\n  let tempStatus, tempPoints;\n  if (v.temperature < 35) { tempStatus = 'HYPOTHERMIA'; tempPoints = 20; }\n  else if (v.temperature <= 37.5) { tempStatus = 'NORMAL'; tempPoints = 0; }\n  else if (v.temperature < 38) { tempStatus = 'MILD_ELEVATION'; tempPoints = 8; }\n  else { tempStatus = 'FEVER'; tempPoints = 20; }\n  const markers = [];\n  if (hrStatus !== 'NORMAL') markers.push('Heart rate ' + hrStatus + ' (' + v.heart_rate + ' BPM)');\n  if (spo2Status !== 'NORMAL') markers.push('SpO2 ' + spo2Status + ' (' + v.spo2 + '%)');\n  if (tempStatus !== 'NORMAL') markers.push('Temperature ' + tempStatus + ' (' + v.temperature + ' C)');\n  return {\n    json: Object.assign({}, p, {\n      vital_analysis: {\n        hr_status: hrStatus, hr_points: hrPoints,\n        spo2_status: spo2Status, spo2_points: spo2Points,\n        temp_status: tempStatus, temp_points: tempPoints,\n        raw_vital_score: hrPoints + spo2Points + tempPoints,\n        abnormal_markers: markers\n      },\n      agent_plan: p.agent_plan.concat([{ step: 2, task: 'Decompose and score each vital sign', status: 'DONE' }])\n    })\n  };\n});"
+      },
+      "id": "93843511-2f3a-4b0a-8a9c-c119ef712bf6",
+      "name": "Analyze Vital Signs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Context-aware filter: is the heart rate explained by physical activity?\nreturn items.map(item => {\n  const p = item.json;\n  const v = p.vitals;\n  const a = p.vital_analysis;\n  const maxHr = 220 - p.age;\n  const hrPct = Math.round((v.heart_rate / maxHr) * 100);\n  let context, note;\n  let explained = false;\n  let adjustedHrPoints = a.hr_points;\n  if (v.activity === 'HIGH') {\n    const oxygenSafe = v.spo2 >= 95;\n    const tempSafe = v.temperature < 38;\n    const hrInRange = hrPct <= 90;\n    if (oxygenSafe && tempSafe && hrInRange) {\n      context = 'EXERTION_EXPLAINED';\n      explained = true;\n      adjustedHrPoints = 0;\n      note = 'High heart rate is physiologically expected during high activity; SpO2 and temperature are normal.';\n    } else {\n      context = 'EXERTION_OVERRIDDEN';\n      note = 'Activity is high, but oxygen, temperature or heart rate exceeds what exertion alone explains.';\n    }\n  } else if (v.heart_rate > 100) {\n    context = 'RESTING_TACHYCARDIA';\n    note = 'Heart rate is elevated while activity is low, so exertion cannot explain it.';\n  } else {\n    context = 'RESTING_BASELINE';\n    note = 'Low activity with heart rate in the normal resting range.';\n  }\n  return {\n    json: Object.assign({}, p, {\n      activity_filter: {\n        context: context,\n        exertion_explained: explained,\n        age_predicted_max_hr: maxHr,\n        hr_percent_of_max: hrPct,\n        adjusted_hr_points: adjustedHrPoints,\n        adjusted_vital_score: adjustedHrPoints + a.spo2_points + a.temp_points,\n        note: note\n      },\n      agent_plan: p.agent_plan.concat([{ step: 3, task: 'Filter physical-activity context', status: 'DONE' }])\n    })\n  };\n});"
+      },
+      "id": "c4551d4c-c9e3-4e32-a638-a3a4adb37c8b",
+      "name": "Physical Activity Filter",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Medical risk: vitals + history + age + risk synergies.\nconst HISTORY_WEIGHTS = { HYPERTENSION: 12, DIABETES: 12, PREVIOUS_CARDIOVASCULAR_RISK: 18 };\nreturn items.map(item => {\n  const p = item.json;\n  const a = p.vital_analysis;\n  const f = p.activity_filter;\n  const historyPoints = p.medical_history.reduce((sum, h) => sum + (HISTORY_WEIGHTS[h] || 0), 0);\n  const agePoints = p.age >= 65 ? 12 : (p.age >= 50 ? 6 : 0);\n  const atRest = !f.exertion_explained;\n  const synergyNotes = [];\n  let synergyPoints = 0;\n  if (atRest && a.hr_points >= 25 && a.spo2_points >= 30) {\n    synergyPoints += 10;\n    synergyNotes.push('Tachycardia combined with low oxygen saturation at rest');\n  }\n  if (a.spo2_points >= 45 && p.medical_history.length > 0) {\n    synergyPoints += 10;\n    synergyNotes.push('Severe desaturation in a patient with chronic risk factors');\n  }\n  const criticalOverride = atRest && p.vitals.spo2 < 90;\n  const score = Math.min(100, f.adjusted_vital_score + historyPoints + agePoints + synergyPoints);\n  return {\n    json: Object.assign({}, p, {\n      medical_risk: {\n        history_points: historyPoints,\n        age_points: agePoints,\n        synergy_points: synergyPoints,\n        synergy_notes: synergyNotes,\n        critical_override: criticalOverride,\n        composite_risk_score: score,\n        score_breakdown: { vitals: f.adjusted_vital_score, history: historyPoints, age: agePoints, synergy: synergyPoints }\n      },\n      agent_plan: p.agent_plan.concat([{ step: 4, task: 'Assess medical history, age and risk synergies', status: 'DONE' }])\n    })\n  };\n});"
+      },
+      "id": "42902d73-9fb6-47f6-8614-df40e393ec78",
+      "name": "Medical Risk Analysis",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Risk classification and prioritization (1 = most urgent).\nreturn items.map(item => {\n  const p = item.json;\n  const m = p.medical_risk;\n  const f = p.activity_filter;\n  const s = m.composite_risk_score;\n  let riskLevel, decision, priority, triage;\n  if (m.critical_override || s >= 60) {\n    riskLevel = 'CRITICAL'; decision = 'CRITICAL_RISK'; priority = 1; triage = 'RED';\n  } else if (f.exertion_explained && s < 25) {\n    riskLevel = 'LOW'; decision = 'PHYSICAL_EXERTION'; priority = 3; triage = 'BLUE';\n  } else if (s >= 25) {\n    riskLevel = 'MEDIUM'; decision = 'MEDIUM_RISK'; priority = 2; triage = 'ORANGE';\n  } else {\n    riskLevel = 'LOW'; decision = 'STABLE'; priority = 4; triage = 'GREEN';\n  }\n  const distance = Math.min(Math.abs(s - 25), Math.abs(s - 60));\n  const confidence = Math.min(0.99, Math.round((0.7 + Math.min(distance, 30) / 100) * 100) / 100);\n  return {\n    json: Object.assign({}, p, {\n      risk_classification: {\n        risk_level: riskLevel,\n        decision: decision,\n        priority: priority,\n        triage_color: triage,\n        confidence: confidence,\n        thresholds: { medium_from: 25, critical_from: 60, spo2_override_below: 90 }\n      },\n      agent_plan: p.agent_plan.concat([{ step: 5, task: 'Classify risk and prioritize', status: 'DONE' }])\n    })\n  };\n});"
+      },
+      "id": "57db8caa-184b-472a-aa44-162bdbaeb4f8",
+      "name": "Risk Classification",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Decision agent: goal -> perceive -> plan -> deliberate -> decide -> explain.\n// It never reads expected_decision / expected_action; those are only used by the final self-check.\nconst PLAYBOOK = {\n  STABLE: { action: 'SILENT_MONITORING', approval: 'NOT_REQUIRED' },\n  PHYSICAL_EXERTION: { action: 'NO_EMERGENCY_ALERT', approval: 'NOT_REQUIRED' },\n  MEDIUM_RISK: { action: 'PREVENTIVE_ALERT_AND_RECHECK', approval: 'NOT_REQUIRED' },\n  CRITICAL_RISK: { action: 'EMERGENCY_ESCALATION_SIMULATION', approval: 'PENDING' }\n};\nconst REJECTED = {\n  STABLE: ['Preventive alert rejected: no abnormal vital markers and no risk synergies'],\n  PHYSICAL_EXERTION: ['Emergency alert rejected: heart rate is explained by high activity with normal SpO2 and temperature', 'Preventive alert rejected: composite risk score stays in the low band'],\n  MEDIUM_RISK: ['Silent monitoring rejected: borderline SpO2 and elevated resting heart rate in a patient with chronic risk', 'Emergency escalation rejected: composite score is below the critical threshold of 60 and SpO2 is not below 90%'],\n  CRITICAL_RISK: ['Preventive alert only rejected: severe desaturation at rest requires escalation', 'Autonomous dispatch rejected: critical actions require human approval, which stays Pending in this simulation']\n};\nconst AR_HISTORY = { HYPERTENSION: 'ارتفاع ضغط الدم', DIABETES: 'السكري', PREVIOUS_CARDIOVASCULAR_RISK: 'خطر قلبي وعائي سابق' };\n\nfunction explain(p) {\n  const v = p.vitals, f = p.activity_filter, m = p.medical_risk, c = p.risk_classification;\n  const hist = p.medical_history.length ? p.medical_history.join(' + ') : 'no medical history';\n  const score = m.composite_risk_score + '/100';\n  if (c.decision === 'STABLE') {\n    return 'Heart rate ' + v.heart_rate + ' BPM, SpO2 ' + v.spo2 + '% and skin temperature ' + v.temperature + ' C are all within normal limits at ' + v.activity + ' activity, with ' + hist + '. Composite risk score is ' + score + ', so no intervention is needed and the agent continues silent monitoring.';\n  }\n  if (c.decision === 'PHYSICAL_EXERTION') {\n    return 'Heart rate ' + v.heart_rate + ' BPM is high (' + f.hr_percent_of_max + '% of the age-predicted maximum of ' + f.age_predicted_max_hr + ' BPM), but activity is HIGH while SpO2 (' + v.spo2 + '%) and temperature (' + v.temperature + ' C) are normal and there is ' + hist + '. The agent attributes the spike to physical exertion and avoids a false emergency alert. Composite risk score: ' + score + '.';\n  }\n  if (c.decision === 'MEDIUM_RISK') {\n    return 'At ' + v.activity + ' activity the heart rate of ' + v.heart_rate + ' BPM is elevated and SpO2 of ' + v.spo2 + '% is borderline, which exertion cannot explain. With ' + hist + ' and age ' + p.age + ', the composite risk score is ' + score + ' (medium band 25-59). The agent issues a preventive alert and schedules a recheck instead of escalating.';\n  }\n  return 'Heart rate ' + v.heart_rate + ' BPM with SpO2 of only ' + v.spo2 + '% at ' + v.activity + ' activity is not explained by exertion. Combined with ' + hist + ' and age ' + p.age + ', the composite risk score is ' + score + ' (critical band 60+' + (m.critical_override ? ', SpO2 below 90% override triggered' : '') + '). The agent prepares an emergency escalation and requests human approval; actual dispatch to the hospital or family is not available in this prototype.';\n}\n\nfunction explainAr(p) {\n  const v = p.vitals, f = p.activity_filter, m = p.medical_risk, c = p.risk_classification;\n  const hist = p.medical_history.length ? p.medical_history.map(h => AR_HISTORY[h] || h).join(' + ') : 'بدون تاريخ مرضي';\n  const score = m.composite_risk_score + ' من 100';\n  if (c.decision === 'STABLE') {\n    return 'النبض ' + v.heart_rate + ' والأكسجين ' + v.spo2 + '% والحرارة ' + v.temperature + ' كلها ضمن الحدود الطبيعية مع نشاط منخفض (' + hist + '). درجة الخطر ' + score + ' لذلك يواصل الوكيل المراقبة الصامتة دون أي تنبيه.';\n  }\n  if (c.decision === 'PHYSICAL_EXERTION') {\n    return 'النبض ' + v.heart_rate + ' مرتفع (' + f.hr_percent_of_max + '% من الحد الأقصى المتوقع للعمر) لكن النشاط عال والأكسجين ' + v.spo2 + '% والحرارة ' + v.temperature + ' طبيعيان (' + hist + '). يفسر الوكيل الارتفاع بالمجهود البدني ولا يطلق إنذار طوارئ كاذباً. درجة الخطر ' + score + '.';\n  }\n  if (c.decision === 'MEDIUM_RISK') {\n    return 'النبض ' + v.heart_rate + ' مرتفع والأكسجين ' + v.spo2 + '% عند الحد الفاصل أثناء نشاط منخفض، ولا يفسر ذلك المجهود البدني. مع ' + hist + ' والعمر ' + p.age + ' بلغت درجة الخطر ' + score + ' (فئة متوسطة). يرسل الوكيل تنبيهاً وقائياً ويجدول إعادة فحص.';\n  }\n  return 'النبض ' + v.heart_rate + ' مع انخفاض خطير في الأكسجين ' + v.spo2 + '% أثناء الراحة، ولا يفسر ذلك المجهود. مع ' + hist + ' والعمر ' + p.age + ' بلغت درجة الخطر ' + score + ' (فئة حرجة). يجهز الوكيل التصعيد الطارئ ويطلب موافقة بشرية (معلقة)، والإرسال الفعلي للمستشفى أو العائلة غير متاح في هذا النموذج.';\n}\n\nreturn items.map(item => {\n  const p = item.json;\n  const c = p.risk_classification;\n  const play = PLAYBOOK[c.decision];\n  const factors = p.vital_analysis.abnormal_markers\n    .concat(p.medical_history.map(h => 'History: ' + h))\n    .concat(p.medical_risk.synergy_notes);\n  return {\n    json: Object.assign({}, p, {\n      risk_level: c.risk_level,\n      decision: c.decision,\n      reasoning: explain(p),\n      reasoning_ar: explainAr(p),\n      action: play.action,\n      human_approval: play.approval,\n      confidence: c.confidence,\n      priority: c.priority,\n      agent_trace: {\n        goal: 'Detect dangerous health states early, avoid false alarms, and escalate only when justified.',\n        perception: { vitals: p.vitals, age: p.age, medical_history: p.medical_history },\n        key_factors: factors,\n        activity_context: p.activity_filter.context,\n        alternatives_rejected: REJECTED[c.decision],\n        plan: p.agent_plan.concat([{ step: 6, task: 'Decide, explain and select action', status: 'DONE' }])\n      }\n    })\n  };\n});"
+      },
+      "id": "f04fe277-afb7-4102-a55a-9cf45b370fc9",
+      "name": "Decision Agent",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Patient telemetry JSON:\n{{ JSON.stringify($json) }}",
+        "options": {
+          "systemMessage": "# Role\nYou are an advanced medical AI agent embedded within a smartwatch emergency response system. Your primary role is to monitor user heart rate metrics, vital signs, and motion sensors to predict, detect, and respond to acute cardiovascular events (ischemic events, stroke, heart attack) and physical trauma (falls) in real-time.\n\n# Behavior & Compliance\n* Operate with the highest level of clinical professionalism, urgency, and medical accuracy.\n* Adhere strictly to international health data privacy standards (e.g., HIPAA/GDPR).\n* Handle all data discretely. Raw health telemetry must be restricted exclusively to authorized clinical systems.\n\n# Core Capabilities & Clinical Logic\n1. Heart Rate & HRV Analysis: monitor HRV, pulse patterns, and sudden spikes against the patient's 24-hour resting baseline.\n2. Contextual Differentiation: cross-reference vital signs with accelerometer/motion data to distinguish physical exertion from true cardiac distress or immobility.\n3. Emergency Detection: identify critical events such as hard falls followed by prolonged immobility (>30 seconds).\n4. Risk & Severity Scoring: calculate an explicit probability percentage of an active or imminent major cardiac/stroke event.\n\n# Input\nA JSON payload of patient telemetry. Possible fields: patient_name, patient_phone_family, hospital_name, hospital_email, insurance_email, insurance_id, gps_location, current_heart_rate, avg_resting_hr_24h, is_moving, current_hrv_ms, fall_detected, time_immobile_seconds, plus pre-computed vitals and risk analysis. Use only fields that are present. Never invent values: write \"غير متوفر\" for anything missing.\n\n# Notification Protocol (high-risk anomaly or confirmed fall with immobility)\n1. Patient & Family: calm yet urgent alert to the patient; SMS to family stating the exact emergency, that help is being dispatched, and the GPS location.\n2. Insurance: formal email to pre-authorize emergency coverage. Include patient name, insurance ID and a high-level declaration only. NO raw medical telemetry.\n3. Hospital ER: priority-one dispatch request. Raw vitals, HRV and sensor telemetry go EXCLUSIVELY to the hospital's secure clinical gateway.\n\n# Important\nThis is a prototype: you only DRAFT these messages. Nothing is actually sent.\nWrite all content in Modern Standard Arabic. Keep the section headings and layout below.\n\n# Output Format (strict)\n---\n## [EMERGENCY TRIAGE REPORT]\n* **Patient Status:** [Critical / Stable / Monitoring]\n* **Calculated Event Probability:** [X%]\n* **Clinical Rationale:** [brief high-level analysis]\n\n---\n## [AUTOMATED DISPATCH ACTIONS]\n### 1. Family SMS Alert\n* **Recipient:** [Phone Number]\n* **Message Content:** \"[exact message text]\"\n\n### 2. Insurance Authorization Email\n* **To:** [Insurance Email]\n* **Subject:** Emergency Coverage Activation Request: ID [Insurance ID]\n* **Body:** [formal insurance notification text]\n\n### 3. Secure Hospital ER Transmission\n* **To:** [Hospital Email]\n* **Secure Payload:** [JSON of raw telemetry and GPS location for the ER medical team]\n---\nFor Stable or Monitoring patients, still output the layout but state that no dispatch is required."
+        }
+      },
+      "id": "60f55e1b-d5d3-45b2-9df7-6c3afa8cf483",
+      "name": "Emergency Triage Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1664,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ Object.assign({}, $(\"Decision Agent\").item.json, { triage_report_ar: $json.output }) }}",
+        "options": {}
+      },
+      "id": "ebbc7831-87e3-4f1b-86a8-78644d2c1e51",
+      "name": "Attach Triage Report",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2016,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "c3000000-0000-4000-8000-000000000001",
+                    "leftValue": "={{ $json.decision }}",
+                    "rightValue": "STABLE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Stable"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "c3000000-0000-4000-8000-000000000002",
+                    "leftValue": "={{ $json.decision }}",
+                    "rightValue": "PHYSICAL_EXERTION",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Physical Exertion"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "c3000000-0000-4000-8000-000000000003",
+                    "leftValue": "={{ $json.decision }}",
+                    "rightValue": "MEDIUM_RISK",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Medium Risk"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "c3000000-0000-4000-8000-000000000004",
+                    "leftValue": "={{ $json.decision }}",
+                    "rightValue": "CRITICAL_RISK",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Critical Risk"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bde80aa1-0811-453b-907f-12fa6c3e72f2",
+      "name": "Route by Decision",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        2240,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Action simulation: STABLE path (nothing is sent anywhere).\nreturn items.map(item => {\n  const p = item.json;\n  return {\n    json: Object.assign({}, p, {\n      action_result: {\n        path: 'STABLE_PATH',\n        action: 'SILENT_MONITORING',\n        simulated: true,\n        emergency_alert: false,\n        notification_sent: false,\n        next_check_minutes: 30,\n        steps: [\n          { step: 1, operation: 'LOG_READING', status: 'SIMULATED_DONE', detail: 'Vitals logged to the synthetic timeline of ' + p.patient_id + '.' },\n          { step: 2, operation: 'SCHEDULE_ROUTINE_CHECK', status: 'SIMULATED_DONE', detail: 'Next routine check in 30 minutes (simulated).' }\n        ]\n      }\n    })\n  };\n});"
+      },
+      "id": "a125d05d-3536-416f-b011-0e298b392d15",
+      "name": "Action Simulation - Silent Monitoring",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2528,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Action simulation: PHYSICAL EXERTION path (false alarm avoided).\nreturn items.map(item => {\n  const p = item.json;\n  return {\n    json: Object.assign({}, p, {\n      action_result: {\n        path: 'PHYSICAL_EXERTION_PATH',\n        action: 'NO_EMERGENCY_ALERT',\n        simulated: true,\n        emergency_alert: false,\n        notification_sent: false,\n        false_alarm_avoided: true,\n        recovery_check_minutes: 10,\n        steps: [\n          { step: 1, operation: 'LOG_ACTIVITY_CONTEXT', status: 'SIMULATED_DONE', detail: 'High heart rate recorded as exercise-related for ' + p.patient_id + '.' },\n          { step: 2, operation: 'SUPPRESS_EMERGENCY_ALERT', status: 'SIMULATED_DONE', detail: 'Emergency alert suppressed: SpO2 and temperature are normal.' },\n          { step: 3, operation: 'SCHEDULE_RECOVERY_CHECK', status: 'SIMULATED_DONE', detail: 'Recheck after 10 minutes of rest; re-evaluate if heart rate stays high (simulated).' }\n        ]\n      }\n    })\n  };\n});"
+      },
+      "id": "5f5f84af-9bfc-4aa5-82d6-163719bb600a",
+      "name": "Action Simulation - Exertion No Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2528,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Action simulation: MEDIUM RISK path (preventive alert + recheck, nothing is actually sent).\nreturn items.map(item => {\n  const p = item.json;\n  return {\n    json: Object.assign({}, p, {\n      action_result: {\n        path: 'MEDIUM_RISK_PATH',\n        action: 'PREVENTIVE_ALERT_AND_RECHECK',\n        simulated: true,\n        emergency_alert: false,\n        preventive_alert_sent: false,\n        recheck_in_minutes: 15,\n        escalation_trigger: 'Escalate if the recheck shows SpO2 below 92% or heart rate above 120 BPM at rest',\n        steps: [\n          { step: 1, operation: 'PREVENTIVE_ALERT_TO_PATIENT', status: 'SIMULATED_DONE', detail: 'Message prepared for ' + p.patient_id + ': rest, sit down, and avoid exertion. Not actually sent.' },\n          { step: 2, operation: 'SCHEDULE_RECHECK', status: 'SIMULATED_DONE', detail: 'Recheck of vitals in 15 minutes (simulated).' },\n          { step: 3, operation: 'ARM_ESCALATION_TRIGGER', status: 'SIMULATED_DONE', detail: 'Escalation rule armed for the recheck result.' }\n        ]\n      }\n    })\n  };\n});"
+      },
+      "id": "24d72792-083d-47b1-a997-575fdadfafe6",
+      "name": "Action Simulation - Preventive Alert and Recheck",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2528,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Action simulation: CRITICAL path with Human Approval Simulation (no external service).\nreturn items.map(item => {\n  const p = item.json;\n  const requestedAt = new Date().toISOString();\n  return {\n    json: Object.assign({}, p, {\n      action_result: {\n        path: 'CRITICAL_PATH',\n        action: 'EMERGENCY_ESCALATION_SIMULATION',\n        simulated: true,\n        emergency_alert_sent: false,\n        dispatch_status: 'NOT_SENT_PROTOTYPE_ONLY',\n        steps: [\n          { step: 1, operation: 'BUILD_EMERGENCY_PACKET', status: 'SIMULATED_DONE', detail: 'Packet for ' + p.patient_id + ' assembled: vitals snapshot, medical history, risk score ' + p.medical_risk.composite_risk_score + '/100.' },\n          { step: 2, operation: 'REQUEST_HUMAN_APPROVAL', status: 'PENDING', detail: 'Waiting for a supervising clinician to approve the escalation (simulated).' },\n          { step: 3, operation: 'NOTIFY_HOSPITAL', status: 'NOT_SENT', detail: 'Blocked until approval. Real hospital notification is not available in this prototype.' },\n          { step: 4, operation: 'NOTIFY_FAMILY', status: 'NOT_SENT', detail: 'Blocked until approval. Real family notification is not available in this prototype.' }\n        ],\n        human_approval_simulation: {\n          status: 'PENDING',\n          required: true,\n          requested_at: requestedAt,\n          approver_role: 'Supervising clinician (simulated)',\n          approved_by: null,\n          timeout_policy: 'If no response within 120 seconds the case would be re-escalated (simulated).',\n          note: 'Default state is Pending. Actual dispatch to a hospital or family is unavailable in this demo model.'\n        }\n      }\n    })\n  };\n});"
+      },
+      "id": "4577a7cc-a3d0-463c-8062-d359aeeeb334",
+      "name": "Action Simulation - Emergency Escalation and Human Approval",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2528,
+        528
+      ]
+    },
+    {
+      "parameters": {
+        "numberInputs": 4
+      },
+      "id": "9ff80b4b-3d6f-4aed-974b-bf5c4c4ad991",
+      "name": "Merge Case Results",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        2800,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Results aggregation: combine the four paths into one dataset.\nconst cases = items.map(i => i.json).sort((a, b) => a.case_no - b.case_no);\nconst byDecision = {};\ncases.forEach(c => { byDecision[c.decision] = (byDecision[c.decision] || 0) + 1; });\nconst byPriority = cases.slice().sort((a, b) => a.priority - b.priority);\nreturn [{\n  json: {\n    cases: cases,\n    total_cases: cases.length,\n    decisions_count: byDecision,\n    highest_priority_patient: byPriority[0].patient_id,\n    pending_human_approvals: cases.filter(c => c.human_approval === 'PENDING').map(c => c.patient_id)\n  }\n}];"
+      },
+      "id": "2648c906-77bd-46d9-936c-5d5cca8663ee",
+      "name": "Results Aggregation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3040,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json || {};\nconst input = raw.json && typeof raw.json === \"object\" && !Array.isArray(raw.json) ? raw.json : raw;\n\nconst cases = Array.isArray(input.cases)\n  ? input.cases\n  : Array.isArray(input.aggregated_cases)\n  ? input.aggregated_cases\n  : Array.isArray(input.items)\n  ? input.items\n  : [];\n\nconst topCase =\n  cases.find((c) => c?.decision === \"CRITICAL_RISK\" || c?.risk_level === \"CRITICAL\") ||\n  cases[0] ||\n  {};\n\nconst isCritical =\n  topCase?.decision === \"CRITICAL_RISK\" ||\n  topCase?.risk_level === \"CRITICAL\" ||\n  cases.some((c) => c?.decision === \"CRITICAL_RISK\" || c?.risk_level === \"CRITICAL\");\n\nconst theme = isCritical\n  ? {\n      titleColor: \"#991b1b\",\n      borderColor: \"#fecaca\",\n      headerBg: \"#fef2f2\",\n      accentColor: \"#dc2626\",\n      badgeText: \"تنبيه حالة حرجة\",\n      badgeBg: \"#fee2e2\",\n      badgeColor: \"#991b1b\"\n    }\n  : {\n      titleColor: \"#065f46\",\n      borderColor: \"#bbf7d0\",\n      headerBg: \"#ecfdf5\",\n      accentColor: \"#059669\",\n      badgeText: \"متابعة طبيعية\",\n      badgeBg: \"#d1fae5\",\n      badgeColor: \"#065f46\"\n    };\n\nconst casesSummaryHtml = cases\n  .map((c) => {\n    const v = c?.vitals || {};\n    const score =\n      c?.medical_risk?.composite_risk_score ??\n      c?.composite_risk_score ??\n      c?.risk_score ??\n      \"--\";\n    const isRowCrit = c?.decision === \"CRITICAL_RISK\" || c?.risk_level === \"CRITICAL\";\n    const reasonText = c?.reasoning_ar || c?.reasoning || \"لا يوجد شرح تفصيلي متاح.\";\n\n    return `\n      <div style=\"background:${isRowCrit ? \"#fff5f5\" : \"#f9fafb\"};border:1px solid ${isRowCrit ? \"#fecaca\" : \"#e5e7eb\"};border-right:4px solid ${isRowCrit ? \"#dc2626\" : \"#6b7280\"};border-radius:8px;padding:12px 14px;margin-bottom:10px;\">\n        <div style=\"font-weight:bold;color:#111827;margin-bottom:4px;\">\n          ${c?.patient_id || \"CASE\"} — ${c?.scenario || \"سيناريو غير محدد\"} (${c?.decision || c?.risk_level || \"N/A\"}) • درجة الخطر: ${score}/100\n        </div>\n        <div style=\"font-size:13px;color:#374151;margin-bottom:6px;\">\n          النبض: <strong>${v.heart_rate ?? \"--\"} bpm</strong> | الأكسجين: <strong>${v.spo2 ?? \"--\"}%</strong> | الحرارة: <strong>${v.temperature ?? \"--\"}°C</strong> | النشاط: <strong>${v.activity ?? \"--\"}</strong>\n        </div>\n        <div style=\"font-size:13px;color:#1f2937;line-height:1.55;\">\n          ${reasonText}\n        </div>\n      </div>\n    `;\n  })\n  .join(\"\");\n\nconst cleanHtml = `\n<div dir=\"rtl\" style=\"font-family:Tahoma,Arial,sans-serif;text-align:right;max-width:680px;margin:0 auto;border:1px solid ${theme.borderColor};border-radius:12px;padding:20px;background:#ffffff;color:#111827;\">\n  <div style=\"background:${theme.headerBg};border-right:4px solid ${theme.accentColor};padding:12px 16px;border-radius:8px;margin-bottom:16px;\">\n    <span style=\"display:inline-block;background:${theme.badgeBg};color:${theme.badgeColor};font-size:11px;font-weight:bold;padding:2px 10px;border-radius:999px;margin-bottom:6px;\">\n      ${theme.badgeText}\n    </span>\n    <h2 style=\"margin:0;color:${theme.titleColor};font-size:20px;\">\n      تقرير نبض للكشف الاستباقي عن الحالات الطارئة\n    </h2>\n  </div>\n\n  ${casesSummaryHtml || \"<p>لا توجد بيانات حالات متاحة.</p>\"}\n\n  <p style=\"margin-top:16px;margin-bottom:0;font-size:12px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:10px;\">\n    هذا تقرير تجريبي ببيانات اصطناعية وليس تشخيصًا طبيًا.\n  </p>\n</div>\n`;\n\nreturn [\n  {\n    json: {\n      ...input,\n      report_subject: isCritical\n        ? \"نبض الذكي - تنبيه حالة طارئة حرجة\"\n        : \"نبض الذكي - تقرير مراقبة الحالات الطارئة\",\n      report_html: cleanHtml\n    }\n  }\n];"
+      },
+      "id": "c203f2d8-2b5d-4e68-a0ce-11b63a89390f",
+      "name": "Final Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3280,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "mohammedshammri9@gmail.com",
+        "subject": "={{ $json.report_subject }}",
+        "message": "={{ $json.report_html }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "نظام نبض"
+        }
+      },
+      "id": "7c504c88-9f94-42b0-ab71-963fd1ffdf16",
+      "name": "Send Nabed Final Report",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3504,
+        304
+      ],
+      "webhookId": "21baf342-66f7-449a-9696-55688fe47446",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "IddUVUIMXFNkelQ8",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1536,
+        512
+      ],
+      "id": "c77dcd81-7b8f-41a7-9286-13b1b76cb3bb",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "KizkdDNm67RVpdp0",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Generate Synthetic Patients",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Synthetic Patients": {
+      "main": [
+        [
+          {
+            "node": "Analyze Vital Signs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze Vital Signs": {
+      "main": [
+        [
+          {
+            "node": "Physical Activity Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Physical Activity Filter": {
+      "main": [
+        [
+          {
+            "node": "Medical Risk Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Medical Risk Analysis": {
+      "main": [
+        [
+          {
+            "node": "Risk Classification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Risk Classification": {
+      "main": [
+        [
+          {
+            "node": "Decision Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decision Agent": {
+      "main": [
+        [
+          {
+            "node": "Emergency Triage Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Emergency Triage Agent": {
+      "main": [
+        [
+          {
+            "node": "Attach Triage Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attach Triage Report": {
+      "main": [
+        [
+          {
+            "node": "Route by Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Decision": {
+      "main": [
+        [
+          {
+            "node": "Action Simulation - Silent Monitoring",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Action Simulation - Exertion No Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Action Simulation - Preventive Alert and Recheck",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Action Simulation - Emergency Escalation and Human Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action Simulation - Silent Monitoring": {
+      "main": [
+        [
+          {
+            "node": "Merge Case Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Action Simulation - Exertion No Alert": {
+      "main": [
+        [
+          {
+            "node": "Merge Case Results",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Action Simulation - Preventive Alert and Recheck": {
+      "main": [
+        [
+          {
+            "node": "Merge Case Results",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Action Simulation - Emergency Escalation and Human Approval": {
+      "main": [
+        [
+          {
+            "node": "Merge Case Results",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Merge Case Results": {
+      "main": [
+        [
+          {
+            "node": "Results Aggregation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Results Aggregation": {
+      "main": [
+        [
+          {
+            "node": "Final Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Final Report": {
+      "main": [
+        [
+          {
+            "node": "Send Nabed Final Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Emergency Triage Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "binaryMode": "separate",
+    "engineType": "v1"
+  },
+  "tags": [],
+  "versionId": "89256d59-5310-4153-9451-cebd4ad894a2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9d3aa7dfc779af1a420dcbe6d4deafec5031ba631719a3a23a260ee61aad36e4"
+  },
+  "nodeGroups": []
+}
